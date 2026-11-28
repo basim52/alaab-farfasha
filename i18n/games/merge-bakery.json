@@ -1,0 +1,22 @@
+{
+"dict": {
+"Bake → merge → serve customers": "اخبز ← ادمج ← قدّم للزباين",
+"Bun": "خبزة",
+"Cake": "كيكة",
+"Croissant": "كرواسون",
+"Crown": "تاج",
+"Dough": "عجينة",
+"Drag matching pastries to merge": "اسحب المخبوزات المتشابهة عشان تدمجها",
+"Drag matching pastries together": "اسحب المتشابه فوق بعض",
+"MERGE BAKERY": "مخبز الدمج",
+"MERGE TO MAKE ROOM": "ادمج عشان تفضي مكان",
+"Merge Bakery": "مخبز الدمج",
+"Orders wait 28s · earn $250 in 90s": "الطلب ينتظر 28ث · اجمع 250$ في 90ث",
+"REVENUE $": "الدخل $",
+"REVENUE": "الدخل",
+"TAP OVEN · BAKE": "اضغط الفرن · اخبز",
+"WRONG ORDER": "طلب غلط",
+"☝ Tap oven, drag two doughs to merge": "☝ اضغط الفرن، واسحب عجينتين فوق بعض"
+},
+"rules": []
+}

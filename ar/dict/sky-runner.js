@@ -1,0 +1,2 @@
+window.__AR_GAME={"BOOST!": "تيربو!", "BOOSTING": "تيربو", "Drag to change lanes. Three hits ends the run.": "اسحب عشان تغيّر المسار. ثلاث صدمات وتنتهي الجولة.", "HIT!": "صدمة!", "SAFE START · COLLECT COINS": "بداية آمنة · اجمع العملات", "Sky Runner": "عدّاء السماء", "Skyline reached": "وصلت للأفق", "Three hits · distance": "ثلاث صدمات · المسافة", "COINS": "العملات"};
+window.__AR_GAME_RULES=[["^(♥*) ?COINS (\\d+) (\\d+)s$", "$1  العملات $2  $3ث"]];

@@ -1,0 +1,2 @@
+window.__AR_GAME={"CHOOSE AN UPGRADE": "اختر ترقية", "CHOOSE ONE UPGRADE": "اختر ترقية وحدة", "Defense breached · wave": "انكسر الدفاع · الموجة", "Drag to aim. Tap one of three upgrade cards.": "اسحب عشان تصوّب. اضغط وحدة من بطاقات الترقية.", "KILLS": "إصابات", "Lane Turret": "مدفع الممر", "POWER +1": "القوة +1", "RATE +28%": "السرعة +28%", "SPREAD + HP": "انتشار + صحة", "Starport defended: ten waves": "حميت الميناء: عشر موجات", "UPGRADED": "تمت الترقية"};
+window.__AR_GAME_RULES=[["^WAVE (\\S+) ♥(\\d+) KILLS (\\d+)$", "الموجة $1  ♥$2  إصابات $3"]];

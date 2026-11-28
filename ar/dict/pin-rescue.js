@@ -1,0 +1,2 @@
+window.__AR_GAME={"All five vaults rescued": "أنقذت الخزائن الخمس", "COOL THE LAVA, THEN RELEASE GOLD": "برّد الحمم، بعدين نزّل الذهب", "LAVA": "حمم", "Lava destroyed the gold": "الحمم خرّبت الذهب", "Pin Rescue": "إنقاذ الذهب", "THANK YOU!": "شكرًا!", "TREASURE SAVED!": "أنقذت الكنز!", "Tap pins. Cool lava before releasing gold.": "اضغط المسامير. برّد الحمم قبل الذهب.", "Time up — try another pin order": "خلص الوقت — جرّب ترتيب ثاني", "WATER": "ماء"};
+window.__AR_GAME_RULES=[["^LEVEL (\\S+) GOLD (\\S+) (\\d+)s$", "المرحلة $1  الذهب $2  $3ث"]];

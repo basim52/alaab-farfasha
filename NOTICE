@@ -1,0 +1,23 @@
+ألعاب فرفشة (alaab-farfasha)
+Copyright 2026 basim52
+
+This site bundles game templates from the OpenGame project
+(https://github.com/nexu-io/opengame), Copyright nexu-io and contributors,
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Games included (from OpenGame templates/games/, upstream commit 1e7508f5c):
+castle-crush, comet-guard, drift-dash, gate-legion, glyph-garden,
+jingyang-ridge, lane-turret, lantern-hop, merge-bakery, neon-drift,
+periscope-depth, pin-rescue, rooftop-roast, sky-runner, skyline-courier,
+slime-swell, sort-stack, stack-the-moon, starlight-bastion, tidebreaker,
+tilt-temple.
+
+Changes made by basim52:
+- Each game's index.html was modified to load an Arabic localization layer
+  (ar/shim.js + ar/dict/<id>.js) that translates on-screen UI text at runtime.
+- Some story text was adapted for a family audience (e.g. jingyang-ridge).
+- Game logic, art and audio are otherwise unchanged.
+- Added an Arabic RTL hub (index.html, play.html, hub.css, hub.js) and catalog.
+
+"مخبز حارتنا" (makhbaz-haratna) is linked as a separate site and is itself an
+Arabic remix of OpenGame's "Merge Bakery" template under Apache-2.0.

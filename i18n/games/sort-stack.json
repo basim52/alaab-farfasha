@@ -1,0 +1,23 @@
+{
+"dict": {
+"Drag top rings to a matching pole": "اسحب الحلقة العليا لعمود بنفس اللون",
+"Empty poles accept any color · 5 stages / 90s": "العمود الفاضي ياخذ أي لون · 5 مراحل / 90ث",
+"Fill each pole with one color": "خلّ كل عمود بلون واحد",
+"SORT STACK": "رتّب الحلقات",
+"Sort Stack": "رتّب الحلقات",
+"Tap source, then target · match top colors": "اضغط العمود الأول ثم الثاني · نفس اللون فوق",
+"☝ Tap a pole, then another to pour": "☝ اضغط عمود، ثم عمود ثاني عشان تنقل",
+"↶ UNDO": "↶ تراجع",
+"MOVES": "الحركات"
+},
+"rules": [
+[
+"^↶ UNDO \\((\\d+)\\)$",
+"↶ تراجع ($1)"
+],
+[
+"^/ (\\d+) · MOVES$",
+"/ $1 · الحركات"
+]
+]
+}

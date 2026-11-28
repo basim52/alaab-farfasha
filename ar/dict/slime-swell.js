@@ -1,0 +1,2 @@
+window.__AR_GAME={"Drag to eat smaller objects. Grow bigger than rival slimes.": "اسحب عشان تاكل الأشياء الأصغر. كبر أكثر من المنافسين.", "EAT SMALL OBJECTS · RANK #1": "كُل الأشياء الصغيرة · كن الأول", "Slime Swell": "الهلامي الجوعان", "VOL": "الحجم", "VOLUME RANK": "ترتيب الحجم", "YOU": "أنت", "AI": "منافس"};
+window.__AR_GAME_RULES=[["^(\\d+)s VOL (\\d+) #(\\S+)$", "$1ث  الحجم $2  المركز $3"], ["^AI (\\d)$", "منافس $1"]];

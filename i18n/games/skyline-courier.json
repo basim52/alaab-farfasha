@@ -1,0 +1,31 @@
+{
+"dict": {
+"A / D or arrows move · W / Up / Space jump and wall-jump · mouse/touch hold direction pads and tap Jump · P / Esc pause · R restart": "أزرار الاتجاه للحركة · زر القفز للقفز والارتداد من الجدار · P إيقاف · R من جديد",
+"Courier": "السطوح",
+"DELIVERED": "تم التسليم",
+"DELIVERIES": "التوصيلات",
+"Delivery": "توصيل",
+"Jump or wall-jump": "اقفز أو ارتد من الجدار",
+"Jump ↗": "اقفز ↖",
+"Move A / D · Jump Space · Jump against a wall to kick off": "تحرك · اقفز · اقفز على الجدار عشان ترتد",
+"NIGHT SHIFT / THREE DELIVERIES": "دوام الليل / ثلاث توصيلات",
+"One courier. Three last deliveries. Run, leap and kick off walls to deliver all three parcels in 90 seconds.": "مندوب واحد وثلاث طلبات أخيرة. اركض واقفز وارتد من الجدران وسلّم الطلبات الثلاثة في 90 ثانية.",
+"Rerouted · −7 seconds": "تغيّر الطريق · −7 ثواني",
+"Right on time.": "في الوقت بالضبط.",
+"SHIFT LEFT": "باقي من الدوام",
+"Skyline": "مندوب",
+"Skyline Courier": "مندوب السطوح",
+"Skyline Courier interactive game": "لعبة مندوب السطوح",
+"Skyline Courier · THE END": "مندوب السطوح · النهاية",
+"Take the night shift ↗": "ابدأ دوام الليل ↖",
+"The city can wait.": "المدينة تقدر تنتظر.",
+"The city never waits": "المدينة ما تنتظر",
+"Three parcels. Three lights left on. You crossed the city with": "ثلاث طلبات وثلاث أنوار. قطعت المدينة وباقي معك",
+"WALL KICK ↑": "ارتداد ↑",
+"Wall kick": "ارتداد من الجدار",
+"Your shift ended with": "خلص دوامك و",
+"seconds to spare.": "ثانية زيادة.",
+"Jump": "اقفز"
+},
+"rules": []
+}

@@ -1,0 +1,2 @@
+window.__AR_GAME={"CASTLE CRUSH": "هدّ القلعة", "Castle Crush": "هدّ القلعة", "Clear every guard · only 3 stones per stage": "طيّح كل الحرّاس · ثلاث حجارة بس لكل مرحلة", "Pull back & down, release to crush": "اسحب لورا وتحت، واترك عشان تهدّ", "Pull back, release to launch": "اسحب لورا، واترك عشان ترمي", "SHOTS": "الرميات", "☝ Drag down-left from sling, then release": "☝ اسحب المقلاع لتحت ويسار، ثم اترك"};
+window.__AR_GAME_RULES=[];

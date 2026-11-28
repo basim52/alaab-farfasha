@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ألعاب فرفشة</title>
+<meta name="theme-color" content="#1b1033">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Tajawal,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow:hidden}
+.bar{position:fixed;top:0;inset-inline:0;height:calc(44px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;display:flex;align-items:center;gap:8px;background:#1b1033;border-bottom:1px solid #ffffff22;z-index:3}
+.bar a,.bar button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;background:#ffffff14;font-weight:700;font-size:15px;white-space:nowrap}
+.bar a:active,.bar button:active{background:#ffffff30}
+.title{flex:1;min-width:0;font-weight:900;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+iframe{position:fixed;top:calc(44px + env(safe-area-inset-top));inset-inline:0;bottom:0;width:100%;height:calc(100% - 44px - env(safe-area-inset-top));border:0;background:#000}
+body.full .bar{display:none}
+body.full iframe{top:0;height:100%}
+button.exit{all:unset;display:none;position:fixed;top:calc(6px + env(safe-area-inset-top));left:6px;width:34px;height:34px;border-radius:50%;background:#0009;color:#fff;text-align:center;line-height:34px;font-size:16px;z-index:4;cursor:pointer}
+body.full button.exit{display:block}
+.help{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000b;z-index:5;padding:20px}
+.help.on{display:flex}
+.box{background:#2a1650;border:1px solid #ffffff33;border-radius:18px;padding:18px 20px;max-width:440px;line-height:1.8;font-size:16px}
+.box h2{margin:0 0 6px;font-size:20px}
+.box button{all:unset;cursor:pointer;margin-top:10px;background:#ffcc33;color:#2a1650;font-weight:900;padding:8px 18px;border-radius:12px}
+.rot{position:fixed;top:calc(52px + env(safe-area-inset-top));inset-inline:10px;z-index:4;display:none;background:#ffcc33;color:#2a1650;font-weight:700;border-radius:12px;padding:8px 12px;font-size:14px;text-align:center}
+@media (orientation:portrait) and (max-width:700px){body.land .rot.show{display:block}}
+.err{position:fixed;inset:44px 0 0;display:flex;align-items:center;justify-content:center;font-size:18px}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="./" aria-label="رجوع للألعاب">→ الألعاب</a>
+  <div class="title" id="t">…</div>
+  <button type="button" id="h" aria-label="طريقة اللعب">❔</button>
+  <button type="button" id="f" aria-label="ملء الشاشة">⛶</button>
+</div>
+<button class="exit" id="x" type="button" aria-label="إظهار الشريط">✕</button>
+<div class="help" id="help"><div class="box"><h2 id="ht"></h2><p id="hd"></p><p><b>طريقة اللعب:</b> <span id="hc"></span></p><button type="button" id="hx">يلا نلعب</button></div></div>
+<div class="rot" id="rot">💡 هالعبة أحلى بالعرض، قلّب الجوال <span style="text-decoration:underline" id="rx">إخفاء</span></div>
+<script>
+(async function(){
+  const id = new URLSearchParams(location.search).get('g') || location.pathname.split('/').filter(Boolean).pop();
+  const data = await (await fetch('games.json')).json();
+  const g = data.games.find(x=>x.id===id && x.batch===1);
+  if(!g){ document.body.insertAdjacentHTML('beforeend','<div class="err">ما لقينا اللعبة 🤔 <a href="./" style="color:#ffcc33;margin-inline-start:8px">رجوع</a></div>'); return; }
+  document.title = g.ar + ' · ألعاب فرفشة';
+  document.getElementById('t').textContent = g.ar;
+  document.getElementById('ht').textContent = g.ar;
+  document.getElementById('hd').textContent = g.desc;
+  document.getElementById('hc').textContent = g.controls;
+  const f = document.createElement('iframe');
+  f.src = g.source==='external' ? g.url : `games/${g.id}/index.html`;
+  f.allow = 'autoplay; fullscreen; gamepad; accelerometer; gyroscope';
+  f.title = g.ar; document.body.appendChild(f);
+  f.addEventListener('load',()=>{ try{ f.contentWindow.focus(); }catch(e){} });
+  if(g.orientation==='landscape'){ document.body.classList.add('land'); if(!sessionStorage.getItem('rotHide')) { document.getElementById('rot').classList.add('show'); setTimeout(()=>document.getElementById('rot').classList.remove('show'),6000);} }
+  document.getElementById('rx').onclick=()=>{sessionStorage.setItem('rotHide','1');document.getElementById('rot').classList.remove('show')};
+  const help=document.getElementById('help');
+  document.getElementById('h').onclick=()=>help.classList.add('on');
+  document.getElementById('hx').onclick=()=>{help.classList.remove('on'); f.focus();};
+  document.getElementById('f').onclick=async()=>{
+    document.body.classList.add('full');
+    try{ await document.documentElement.requestFullscreen({navigationUI:'hide'}); if(g.orientation==='landscape'&&screen.orientation&&screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{}); }catch(e){}
+  };
+  document.getElementById('x').onclick=()=>{ document.body.classList.remove('full'); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); };
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) document.body.classList.remove('full'); });
+})();
+</script>
+</body>
+</html>

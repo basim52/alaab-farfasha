@@ -1,0 +1,2 @@
+window.__AR_GAME={"Drag to guide the ball": "اسحب عشان توجّه الكرة", "Drag to tilt · key → portal": "اسحب للميلان · المفتاح ← البوابة", "Small drags · faster clears earn more stars": "سحبات صغيرة · كل ما أسرعت كسبت نجوم أكثر", "TILT TEMPLE": "معبد الميلان", "TRAP!": "فخ!", "Tilt Temple": "معبد الميلان", "☝ Hold & drag to change gravity": "☝ اضغط واسحب عشان تغيّر الجاذبية"};
+window.__AR_GAME_RULES=[];
