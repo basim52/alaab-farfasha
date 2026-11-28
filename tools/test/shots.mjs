@@ -17,7 +17,7 @@ for (const [n,w,h,m] of sizes){
   const cards=await p.$$eval('.card',a=>a.length); report['hub-'+n]={cards,errs};
   await ctx.close();
 }}
-const games=JSON.parse(await (await fetch(base+'/games.json')).text()).games.filter(g=>g.batch===1).map(g=>g.id).filter(i=>!only||only.split(',').includes(i));
+const games=JSON.parse(await (await fetch(base+'/games.json')).text()).games.filter(g=>g.ready!==false && (only||g.batch===1)).map(g=>g.id).filter(i=>!only||only.split(',').includes(i));
 const q=[...games];
 await Promise.all([1,2,3].map(async()=>{ while(q.length){ const id=q.shift();
   for (const [n,w,h,m] of [sizes[0],sizes[2]]){
