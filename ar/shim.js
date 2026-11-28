@@ -28,8 +28,25 @@
     if(/ [·|\/] /.test(s)){var parts=s.split(/( [·|\/] )/),ok=true,out=parts.map(function(p,j){if(j%2)return p; var t=norm(p); if(!/[A-Za-z]{2}/.test(t))return p; var x=core(t); if(x===null){ok=false;return p} return x}); if(ok)return out.join('');}
     return null;
   }
+  var CJK=/[\u3400-\u9fff\uff01-\uff5e]/;
+  var ZR=(window.__AR_ZH_RULES||[]).map(function(r){return [new RegExp(r[0],r[2]||''),r[1]]});
+  function trZh(s){
+    var r=look(s); if(r!==null)return r;
+    var st=s.trim(); r=look(st); if(r!==null)return r;
+    if(ZR.length&&ZR[0][0].test(s))return '';
+    for(var i=1;i<ZR.length;i++){var m=st.match(ZR[i][0]); if(m){return ZR[i][1].replace(/\$(\d)/g,function(_,n){return m[+n]||''}).replace(/\s+$/,'');}}
+    var nums=[]; var t=s.replace(/\d+(?:\.\d+)?/g,function(m){nums.push(m);return '⟨n⟩'});
+    if(nums.length){ r=look(t); if(r!==null){var k=0; return r.replace(/⟨n⟩/g,function(){return nums[k++]||''});} }
+    if(s.indexOf('\n')>=0){ var parts=s.split('\n'),ok=false; var o=parts.map(function(x){var y=x.trim()?trZh(x):null; if(y!==null&&y!==x){ok=true;return y} return x}); return ok?o.join('\n'):null; }
+    return null;
+  }
   function tr(s){
     if(typeof s==='string'&&/^\s*\d+s\s*$/.test(s))return s.replace('s','ث');
+    if(typeof s==='string'&&CJK.test(s)&&!AR.test(s)){
+      if(cache.has(s))return cache.get(s);
+      var z=trZh(s); if(z===null){ if(s.length<300) missing.add(s); z=s; }
+      if(cache.size<20000)cache.set(s,z); return z;
+    }
     if(typeof s!=='string'||!/[A-Za-z]{2}/.test(s)||AR.test(s))return s;
     if(cache.has(s))return cache.get(s);
     var lead=s.match(/^\s*/)[0],trail=s.match(/\s*$/)[0],n=norm(s),r=core(n);
@@ -91,6 +108,29 @@
   st.textContent='.ar-t{unicode-bidi:plaintext;letter-spacing:0!important}';
   document.documentElement.appendChild(st);
   document.addEventListener('DOMContentLoaded',function(){walk(document.documentElement); document.documentElement.lang='ar'; document.head&&document.head.appendChild(st);});
+
+  // ---- Cocos Creator (2.x / 3.x) ----
+  function trRich(v){ return String(v).replace(/(^|>)([^<]+)(?=<|$)/g,function(m,a,b){var x=tr(b);return a+x}); }
+  function hookCocos(){
+    var cc=window.cc; if(!cc||!cc.Label||cc.__arHooked)return !!(cc&&cc.__arHooked); cc.__arHooked=true;
+    function isBitmap(l){ try{ return !!(l.font&&cc.BitmapFont&&l.font instanceof cc.BitmapFont) || !!(l._bmFontOriginalSize>0&&l.font&&!l.useSystemFont&&l.font._fntConfig) }catch(e){return false} }
+    function fix(l){
+      try{ if(isBitmap(l))return; var v=l._string; if(typeof v!=='string'||!v)return; var t=tr(v);
+        if(t!==v){ l._string=t; if(l.cacheMode)l.cacheMode=0; if(l.setVertsDirty)l.setVertsDirty(); if(l.markForUpdateRenderData)l.markForUpdateRenderData(true); if(l._forceUpdateRenderData)l._forceUpdateRenderData(); }
+      }catch(e){}
+    }
+    [cc.Label].forEach(function(C){
+      var P=C.prototype, d=null, o=P; while(o&&!(d=Object.getOwnPropertyDescriptor(o,'string')))o=Object.getPrototypeOf(o);
+      if(d&&d.set){ Object.defineProperty(P,'string',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){ if(!isBitmap(this)){var t=tr(v==null?'':String(v)); if(t!==v&&this.cacheMode)this.cacheMode=0; v=t;} d.set.call(this,v);} }); }
+      ['onEnable','onLoad','__preload'].forEach(function(fn){ var f=P[fn]; if(typeof f==='function'){ P[fn]=function(){ fix(this); return f.apply(this,arguments); }; } });
+    });
+    if(cc.RichText){ var RP=cc.RichText.prototype,rd=null,ro=RP; while(ro&&!(rd=Object.getOwnPropertyDescriptor(ro,'string')))ro=Object.getPrototypeOf(ro);
+      if(rd&&rd.set)Object.defineProperty(RP,'string',{configurable:true,get:rd.get,set:function(v){rd.set.call(this,trRich(v==null?'':v))}});
+      var ron=RP.onEnable; if(typeof ron==='function')RP.onEnable=function(){ try{ if(typeof this._string==='string'){var t=trRich(this._string); if(t!==this._string){this._string=t; if(this._updateRichText)this._updateRichText();}} }catch(e){} return ron.apply(this,arguments); };
+    }
+    return true;
+  }
+  var tries=0, iv=setInterval(function(){ if(hookCocos()||++tries>600)clearInterval(iv); },25);
   // ---- رجوع للموقع ----
   window.addEventListener('message',function(e){ if(e.data==='ar:missing'){ try{parent.postMessage({arMissing:[...missing]},'*')}catch(_){} } });
 })();

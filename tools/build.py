@@ -7,8 +7,9 @@ cat = json.load(open(f'{ROOT}/i18n/catalog.json', encoding='utf8'))
 common = json.load(open(f'{ROOT}/i18n/common.json', encoding='utf8'))
 os.makedirs(f'{ROOT}/ar/dict', exist_ok=True)
 open(f'{ROOT}/ar/common.js', 'w', encoding='utf8').write(
-    'window.__AR_COMMON=' + json.dumps(common['dict'], ensure_ascii=False) + ';\n'
-    'window.__AR_COMMON_RULES=' + json.dumps(common.get('rules', []), ensure_ascii=False) + ';\n')
+    'window.__AR_COMMON=' + json.dumps({**common.get('zhdict', {}), **common['dict']}, ensure_ascii=False) + ';\n'
+    'window.__AR_COMMON_RULES=' + json.dumps(common.get('rules', []), ensure_ascii=False) + ';\n'
+    'window.__AR_ZH_RULES=' + json.dumps(common.get('zhrules', []), ensure_ascii=False) + ';\n')
 out = []
 for g in cat['games']:
     gid = g['id']
@@ -35,5 +36,21 @@ for g in cat['games']:
             if not n: h = inj + h
             open(idx, 'w', encoding='utf8').write(h)
     out.append({k: g[k] for k in g if k not in ('notes',)})
-json.dump({'categories': cat['categories'], 'games': out}, open(f'{ROOT}/games.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+# الألعاب المستضافة في مشاريع Vercel منفصلة (alaab-farfasha-gN)
+CATS = {'c': 'casual', 'p': 'puzzle', 'r': 'racing', 'a': 'action', 'j': 'platformer', 's': 'story'}
+hp = f'{ROOT}/i18n/hosts.json'
+hosts = json.load(open(hp, encoding='utf8')) if os.path.exists(hp) else {'hosts': {}, 'assign': {}, 'broken': []}
+mt = json.load(open(f'{ROOT}/i18n/hosted_meta_mt.json', encoding='utf8'))
+fix = json.load(open(f'{ROOT}/i18n/hosted_meta_fix.json', encoding='utf8'))
+for ln in open(f'{ROOT}/i18n/hosted_names.txt', encoding='utf8'):
+    if not ln.strip(): continue
+    gid, name, c = ln.strip().split('|')
+    meta = json.load(open(f'{SRC}/{gid}/game.json', encoding='utf8'))
+    m = {**mt.get(gid, {}), **fix.get(gid, {})}
+    e = {'id': gid, 'ar': name, 'cat': CATS[c], 'desc': m.get('desc', ''), 'controls': m.get('controls', ''),
+         'orientation': meta.get('orientation', 'portrait'), 'original': meta.get('title'), 'batch': 3,
+         'source': 'hosted', 'cover': f'covers/{gid}.webp', 'host': hosts['assign'].get(gid)}
+    if gid in hosts.get('broken', []) or not e['host']: e['ready'] = False
+    out.append(e)
+json.dump({'categories': cat['categories'], 'hosts': hosts['hosts'], 'total': len(out), 'games': out}, open(f'{ROOT}/games.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print('built', len(out), 'games')

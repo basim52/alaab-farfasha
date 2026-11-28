@@ -43,7 +43,7 @@ body.full button.exit{display:block}
 (async function(){
   const id = new URLSearchParams(location.search).get('g') || location.pathname.split('/').filter(Boolean).pop();
   const data = await (await fetch('games.json')).json();
-  const g = data.games.find(x=>x.id===id && x.batch===1);
+  const g = data.games.find(x=>x.id===id && x.ready!==false);
   if(!g){ document.body.insertAdjacentHTML('beforeend','<div class="err">ما لقينا اللعبة 🤔 <a href="./" style="color:#ffcc33;margin-inline-start:8px">رجوع</a></div>'); return; }
   document.title = g.ar + ' · ألعاب فرفشة';
   document.getElementById('t').textContent = g.ar;
@@ -51,7 +51,7 @@ body.full button.exit{display:block}
   document.getElementById('hd').textContent = g.desc;
   document.getElementById('hc').textContent = g.controls;
   const f = document.createElement('iframe');
-  f.src = g.source==='external' ? g.url : `games/${g.id}/index.html`;
+  f.src = g.source==='external' ? g.url : (g.host ? `${data.hosts[g.host]}/games/${g.id}/index.html` : `games/${g.id}/index.html`);
   f.allow = 'autoplay; fullscreen; gamepad; accelerometer; gyroscope';
   f.title = g.ar; document.body.appendChild(f);
   f.addEventListener('load',()=>{ try{ f.contentWindow.focus(); }catch(e){} });

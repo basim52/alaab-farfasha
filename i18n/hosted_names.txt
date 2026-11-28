@@ -1,0 +1,235 @@
+3d-mahjong|ماهجونغ ثلاثي الأبعاد|p
+ace-archer-3d|الرامي البطل|a
+animal-tower-stack|برج الحيوانات|c
+apex-food-chain|السلسلة الغذائية|c
+archero-bow-legend|سيد القوس|a
+arrow-out-3d|طلّع الأسهم|p
+arrow-pop-clear|فك الأسهم|p
+backpack-hero|بطل الشنطة|c
+ball-laser-bounce|كرة الليزر|c
+ball-match|سلسلة كرات الجيلي|p
+barehand-fish-catch|صيد السمك باليد|c
+battle-cars-arena|حلبة سيارات المعارك|r
+battle-cats-clash|معركة القطط|c
+beach-soccer-pro|كورة الشاطئ|c
+bear-dash-runner|الدب العدّاء|j
+big-hero-squad|فرقة الأبطال|a
+billiards-3d-pro|بلياردو ثلاثي الأبعاد|c
+billiards-trick-shot|ضربات البلياردو|c
+bistro-match-pop|مطابقة المطعم|p
+blade-clash-arena|حلبة السيوف|c
+blade-spin-survivor|الشفرات الدوّارة|a
+block-blast|مكعبات الحارة|p
+block-gem-clear|مكعبات الجواهر|p
+block-jigsaw-3d|بازل المكعبات|p
+blossom-bloom-match|مطابقة الزهور|p
+boba-tea-adventure|مغامرة البوبا|c
+bottle-fill-puzzle|عبّ القارورة|p
+breakout-siege-3d|كسر الحصن|a
+bubble-bath-pop|فقاعات الحمّام|c
+bubble-hex-dragon|فقاعات التنين|c
+bug-catcher-3d|صيّاد الحشرات|c
+bug-sprint-2d|الحشرة العدّاءة|j
+bullet-storm-horde|عاصفة الطلقات|a
+button-cut-200|قص الأزرار|c
+candy-match|جزيرة الحلاوة|p
+cant-catch-me-run|ما تقدر تمسكني|c
+car-color-jam|زحمة ألوان السيارات|p
+car-klotski-3d|طلّع السيارة|p
+cargo-train-puzzle|قطار الشحن|p
+catch-fish|صيد السمكة الكبيرة|c
+catch-goose-3d|امسك الوزّة|p
+catch-kitty-3d|امسك القطوة|p
+catch-piggy|كومة الألعاب|p
+chamber-block-clear|مكعبات الغرفة|p
+chibi-3kingdoms|الممالك الثلاث الصغيرة|c
+chill-puzzle-300|300 لغز رايق|p
+chubby-bird-gym|نادي الطيور السمينة|c
+chubby-hero-run|البطل الدبدوب|j
+classic-jigsaw|بازل كلاسيك|p
+classic-sokoban-box|دفّ الصناديق|p
+classic-sudoku-pro|سودوكو|p
+cliff-escape-jump|الهروب من الجرف|j
+cloud-2048-match|غيوم 2048|p
+color-jump-arcade|قفزة الألوان|j
+corgi-dash-run|الكلب كورجي العدّاء|j
+crazy-crowd-brawl|هوشة الجماهير|c
+crowd-rush-3d|زحمة الجماهير|c
+cube-chain-2048|سلسلة المكعبات 2048|p
+cut-the-rope-mini|حبل الحلاوة|p
+daily-drift-3d|درفت يومي|r
+daily-match-pop|مطابقة يومية|p
+dino-island-3d|جزيرة الديناصورات|c
+dino-merge-evo|دمج الديناصورات|c
+doctor-sim-3d|الدكتور الصغير|c
+draw-maze-puzzle|ارسم طريق المتاهة|p
+dream-kitchen-chef|مطبخ الأحلام|c
+dual-lane-racer|سباق المسارين|r
+duck-king-arena|حلبة ملك البط|c
+duke-duck-quest|مغامرة البطّة|j
+dungeon-escape-horde|الهروب من السرداب|a
+eagle-eye-spotter|عين الصقر|p
+escape-match|الهروب من القصر|p
+farm-match-harvest|حصاد المزرعة|p
+find-the-cow|وين البقرة؟|p
+fire-water-duo|النار والماي|j
+five-star-clinic|عيادة الخمس نجوم|c
+flappy-pixel-bird|رفرف يا طير|j
+fruit-bubble-pop|فقاعات الفواكه|c
+fruit-link-match|وصّل الفواكه|p
+fruit-slash-frenzy|قطّع الفواكه|c
+garden-makeover-match|تجديد الحديقة|p
+giant-rush-3d|سباق العمالقة|j
+gold-miner|صيّاد الذهب|c
+gomoku-ai-pro|خمسة على خط|p
+goods-sort-master|رتّب الرفوف|p
+goofy-crazy-td|دفاع المجانين|a
+grab-a-baozi|خذ فطيرة|c
+hammer-screw-jam|المطرقة والبراغي|p
+happy-glass-draw|الكاسة الفرحانة|p
+hero-guard-td|حرّاس الأبطال|a
+hero-tower-climb|برج البطل|c
+heroes-tactics-war|حرب الأبطال|c
+hexa-clear-puzzle|لغز السداسيات|p
+hoop-dunk-master|سيد السلة|c
+human-cannon-blast|المدفع البشري|a
+imperial-palace-merge|دمج القصر|c
+invincible-tower-td|البرج اللي ما ينهزم|c
+jump-jump-3d|نطّ نطّ|j
+kazehane|جناح الريح|j
+king-brick-breaker|ملك تكسير الطوب|c
+kitty-block-jam|زحمة القطاوة|p
+kitty-match-3d|مطابقة القطاوة|p
+kitty-snack-shop|دكان القطوة|c
+knit-yarn-unravel|فك الصوف|p
+lazy-cat-runner|القطو الكسلان|j
+ludo-aero-chess|لودو الطيارات|c
+magic-tower-rpg|البرج السحري|s
+mahjong-chill-sort|ماهجونغ رايق|p
+mahjong-kong-pop|ماهجونغ بوب|p
+mahjong-meld-pop|ماهجونغ الدمج|p
+mahjong-pairs|ماهجونغ الأزواج|p
+mahjong-slide-pairs|ماهجونغ السحب|p
+master-chef-bistro|الشيف المحترف|c
+master-hunter-3d|الصيّاد المحترف|a
+memory-journey-card|رحلة الذاكرة|p
+merge-dream-home|بيت الأحلام|c
+merge-fight-td|ادمج وقاتل|c
+merge-to-ten|ادمج لين عشرة|p
+merge-tower-defense|دمج الأبراج|c
+mermaid-pin-rescue|إنقاذ الحورية|p
+model-jigsaw-3d|بازل المجسمات|p
+monkey-dash-3d|القرد العدّاء|j
+monkey-mart-idle|دكان القرد|c
+my-burger-bistro|مطعم البرجر|c
+number-link-2248|وصّل الأرقام|p
+ocean-fish-match|مطابقة سمك البحر|p
+one-stroke-dots|خط واحد|p
+panda-bubble-pop|فقاعات الباندا|c
+paper-cut-master|سيد قص الورق|c
+paper-maze-klotski|متاهة الورق|p
+parking-jam-hero|زحمة المواقف|p
+piggy-escape-jam|هروب الخنزير|p
+pill-syringe-sort|رتّب الأدوية|p
+pinball-bricks-2999|بنبول الطوب|c
+pipe-ball-sort|رتّب العملات|p
+pipe-twist-flow|لف الأنابيب|p
+pixel-air-strike|هجوم جوي|a
+pixel-block-clear|مكعبات البكسل|p
+pixel-fish-ocean|محيط السمك|c
+plane-fight-arcade|معركة الطيارات|a
+power-ludo-chess|لودو القوة|c
+pudding-boy-hop|ولد البودنغ|j
+pull-pin-rescue|اسحب المسمار|p
+queen-run-3d|ملكة المنصة|j
+ring-stack-match|رتّب الحلقات الملونة|p
+ring-unlock-puzzle|فك الحلقات|p
+river-pals-sail|أصحاب النهر|p
+roll-ball-home|دحرج الكرة للبيت|p
+rope-untangle-3d|فك العقدة|p
+sand-tetris|مكعبات الرمل|p
+sausage-runner-2d|النقانق العدّاءة|j
+save-girl-draw|ارسم وأنقذها|p
+save-the-chick|أنقذ الصوص|p
+save-the-dog|أنقذ الجرو|p
+save-the-pets|أنقذ الحيوانات|p
+school-tycoon-3d|مدير المدرسة|c
+screw-puzzle|فك البراغي|p
+shaman-block-pop|مكعبات الساحر|p
+snow-dash-runner|العدّاء في الثلج|j
+snowball-rush-io|كرة الثلج|c
+soccer-blitz-2d|كورة سريعة|c
+space-pinball-neon|بنبول الفضاء|c
+squirrel-brawl-2d|هوشة السناجب|j
+star-escape-3d|الهروب للنجوم|r
+star-frontier-war|حرب حدود النجوم|a
+stay-in-the-bowl|خلّك في الصحن|p
+stick-soccer-duel|كورة العصي|c
+stickman-3kingdoms|ممالك أبو عصا|c
+super-stress-box|فكّ الضغط|c
+supermarket-tycoon|مدير السوبرماركت|c
+tank-drift-ace|درفت الدبابات|a
+target-range-shot|ميدان الأهداف|a
+tetris-blast-boom|مكعبات بوم|p
+tetris-classic-pro|مكعبات كلاسيك|p
+thumb-pinball-pop|بنبول الإبهام|c
+tile-stack|كومة البلاط|p
+tiny-hero-quest|مغامرة البطل الصغير|j
+tiny-war-commander|القائد الصغير|a
+tofu-princess-jump|أميرة التوفو|j
+totoro-magic-tale|روح الغابة|c
+tower-stack-3d|برج المكعبات|c
+tribal-jungle-run|ركض الأدغال|j
+turbo-hero-run|البطل التيربو|j
+two-player-party|حفلة لاعبين|c
+ultimate-stress-box|فكّ الضغط الكبير|c
+unbolt-escape-jam|فك وانهزم|p
+unbolt-screw-51|فك البراغي 51|p
+video-jigsaw|بازل الفيديو|p
+village-defense|دفاع القرية|a
+village-guard-td|حرّاس القرية|c
+vita-mahjong-pairs|أزواج الماهجونغ الكبيرة|p
+water-sort-puzzle|مختبر الألوان|p
+watermelon-merge-3d|البطيخة الكبيرة|c
+whack-a-mole-2d|اضرب الخلد|c
+winter-skydive-3d|قفز مظلي شتوي|c
+wooden-puzzle-pack|ألغاز خشبية|p
+yarn-sort-color|رتّب الصوف|p
+zuma-marble-blast|كرات المعبد|p
+alien-sniper-3d|قناص الفضائيين|a
+assault-duel-combat|مبارزة الهجوم|a
+ceo-comeback-sim|رجعة المدير|s
+cyber-wooden-fish|السمكة الخشبية|c
+doomsday-escape-run|الهروب من النهاية|a
+doomsday-survivor|الناجي الأخير|a
+doomsday-zombie-rush|هجوم الزومبي|a
+earn-100-million|اكسب 100 مليون|s
+gunner-rooster-run|الديك المسلح|a
+haunted-dorm-clash|السكن المسكون|a
+knife-throw-frenzy|رمي السكاكين|c
+life-restart-sim|ابدأ حياتك من جديد|s
+lipstick-pin-hit|إصابة الروج|c
+livestream-tycoon|نجم البث المباشر|c
+marry-billionaire-sim|تزوّج مليونير|s
+merge-plants-zombies|دمج نباتات الحديقة|c
+phantom-shooter|رامي الأشباح|a
+planet-knife-battle|معركة سكاكين الكوكب|c
+plants-vs-zombies|حراس الحديقة|a
+shanghai-vice|مطاردة شنغهاي|r
+stickman-sniper-pro|قناص أبو عصا|a
+sweet-princess-dress|لبس الأميرة|c
+vice-beach-golf-club|غولف الشاطئ|c
+vice-beach-motor-club|درفت الشاطئ|r
+zombie-siege-3d|حصار الزومبي|a
+apex-drift-3d|قمة الدرفت|r
+base-defense-battle|دفاع القاعدة|a
+breakout-fire|فرقة الاقتحام|a
+bus-queue-sort|طابور الباص|p
+comeback-life-quest|رحلة الرجعة|s
+drift-king-rush|ملك الدرفت|r
+idle-big-boss|المدير الكبير|c
+knit-98k-shooter|حياكة البندقية|c
+music-ball-3d|كرة الموسيقى|c
+sheep-farm-tycoon|مزرعة الخرفان|c
+three-kingdoms-cmd|قائد الممالك الثلاث|c
+tower-defense-heroes|أبطال الدفاع|a

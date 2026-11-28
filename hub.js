@@ -1,6 +1,6 @@
 (async function(){
   const res = await fetch('games.json',{cache:'no-cache'}); const data = await res.json();
-  const games = data.games.filter(g=>g.batch===1);
+  const games = data.games.filter(g=>g.ready!==false && (!g.host || (data.hosts||{})[g.host]));
   const cats = [{id:'all',ar:'الجميع'}].concat(data.categories);
   const grid=document.getElementById('grid'), chips=document.getElementById('chips'), q=document.getElementById('q'), empty=document.getElementById('empty');
   const catName = Object.fromEntries(data.categories.map(c=>[c.id,c.ar]));
@@ -29,6 +29,5 @@
   }
   q.addEventListener('input',render);
   renderChips(); render();
-  const total = data.total || 277;
-  document.getElementById('soon').innerHTML = `<b>الدفعة الأولى: ${games.length} لعبة جاهزة بالعربي.</b><br>عندنا ${total} لعبة من OpenGame، والباقي ننزله على دفعات بعد ما نعرّبه ونجربه على الجوال والتابلت.`;
+  document.getElementById('soon').innerHTML = `<b>${games.length} لعبة جاهزة بالعربي في مكان واحد.</b><br>الألعاب من مشروع OpenGame المفتوح (رخصة Apache-2.0). بعض الألعاب أصلها صيني وتعريبها آلي جزئياً، ونحسّنه أول بأول.`;
 })();

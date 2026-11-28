@@ -80,4 +80,13 @@ apex-drift-3d, base-defense-battle, breakout-fire, bus-queue-sort, comeback-life
 ## الاستضافة
 
 - الدفعة 1 حجمها ~5MB على Vercel (Hobby).
-- حزم Cocos مجموعها ~1.7GB. حد Vercel Hobby لرفع CLI هو 100MB لكل نشر، فما تنفع كلها في مشروع واحد. الخيارات: (أ) مشروع Vercel لكل دفعة صغيرة (~10 ألعاب/100MB)، (ب) Vercel Pro (1GB)، (ج) Cloudflare Pages/R2. يحتاج قرار.
+- حزم Cocos مجموعها ~2GB. القرار: نوزعها على مشاريع Vercel مجانية منفصلة `alaab-farfasha-g1` … `alaab-farfasha-g24`، كل مشروع أقل من 90MB (أداة `tools/split.py`، النشر بـ `vercel deploy --prod --archive=tgz`). الواجهة الرئيسية تقرأ `hosts` من `games.json` وتفتح اللعبة من مشروعها داخل iframe.
+
+
+## الحالة الحالية (الدفعة 3+)
+- 232 لعبة مستضافة موزعة على 24 مشروع Vercel (`i18n/hosts.json`).
+- 13 لعبة لغوية صينية مستبعدة (قرار المستخدم)، و idiom-chain-pro و daily-meme-quiz كذلك (صينية لغوية).
+- معطلة ومخفية: apex-drift-3d (أخطاء SystemJS)، bus-queue-sort (مكتبة spine ناقصة)، comeback-life-quest (خطأ JSON والمرحلة سوداء).
+- drift-king-rush: أزلنا روابط التتبع. كل الحزم عليها CSP تمنع أي اتصال خارجي.
+- التعريب: أسماء وأوصاف عربية لكل لعبة؛ نصوص الواجهة الصينية المعروضة مترجمة (قاموس يدوي لأشهر ~135 عبارة + ترجمة آلية NLLB-600M للباقي + قواعد للتحميل/المراحل، وإخفاء تنبيهات مكافحة الإدمان والشركات). النصوص المرسومة داخل الصور تبقى كما هي.
+- 14 اسم شبيه بعلامات تجارية تغيّر لأسماء عربية أصلية (مثل block-blast ← مكعبات الحارة، flappy-pixel-bird ← رفرف يا طير).
