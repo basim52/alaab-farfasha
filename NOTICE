@@ -21,3 +21,5 @@ Changes made by basim52:
 
 "مخبز حارتنا" (makhbaz-haratna) is linked as a separate site and is itself an
 Arabic remix of OpenGame's "Merge Bakery" template under Apache-2.0.
+
+شعار ألعاب فرفشة (brand/) ودقة الدخول (audio/intro-sting.mp3) من صنع المشروع نفسه؛ الصوت مولّد برمجياً بالكامل (tools/brand/make_sting.py) بدون عينات خارجية.

@@ -1,0 +1,101 @@
+rules_version = '2';
+// ألعاب فرفشة: عدادات تزيد فقط (+1)، واللايك لكل مستخدم مرة وحدة مربوطة بـ uid.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['basim5252@gmail.com'];
+    }
+    function signedIn() { return request.auth != null; }
+    function d() { return request.resource.data; }
+    // الحقل إما ما تغيّر أو زاد 1 بالضبط
+    function plusOne(k) {
+      return !(k in request.resource.data.diff(resource.data).affectedKeys())
+        || d()[k] == resource.data.get(k, 0) + 1;
+    }
+    function newIs01(k) { return d().get(k, 0) in [0, 1]; }
+    function validId(id) { return id.matches('^[a-z0-9-]{1,64}$'); }
+
+    // إحصائيات الموقع العامة: الدخولات وتسجيلات الدخول
+    match /stats/site {
+      allow read: if true;
+      allow create: if d().keys().hasOnly(['entries', 'signins'])
+        && newIs01('entries') && d().get('signins', 0) == 0;
+      allow update: if d().keys().hasOnly(['entries', 'signins'])
+        && d().diff(resource.data).affectedKeys().size() == 1
+        && plusOne('entries')
+        && plusOne('signins')
+        && (!('signins' in d().diff(resource.data).affectedKeys()) || signedIn());
+    }
+
+    // دخولات كل يوم (YYYY-MM-DD بتوقيت الرياض)
+    match /daily/{day} {
+      allow read: if isAdmin();
+      allow create: if day.matches('^20[0-9]{2}-[01][0-9]-[0-3][0-9]$')
+        && d().keys().hasOnly(['entries']) && d().entries == 1;
+      allow update: if d().keys().hasOnly(['entries'])
+        && d().entries == resource.data.entries + 1;
+    }
+
+    // كل مستخدم مسجّل يكتب سجله فقط (لعدّ المستخدمين المختلفين)
+    match /users/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && d().keys().hasOnly(['first', 'last', 'visits'])
+        && d().first == request.time && d().last == request.time && d().visits == 1;
+      allow update: if signedIn() && request.auth.uid == uid
+        && d().keys().hasOnly(['first', 'last', 'visits'])
+        && d().first == resource.data.first
+        && d().last == request.time
+        && d().visits == resource.data.visits + 1;
+      allow list: if isAdmin();
+    }
+
+    // عدادات كل لعبة: زيارات، لعب، لايكات
+    match /games/{gid} {
+      allow read: if true;
+      allow create: if validId(gid)
+        && d().keys().hasOnly(['views', 'plays', 'likes'])
+        && newIs01('views') && newIs01('plays')
+        && (d().get('likes', 0) == 0
+            || (signedIn() && d().likes == 1
+                && !exists(/databases/$(database)/documents/games/$(gid)/likes/$(request.auth.uid))
+                && existsAfter(/databases/$(database)/documents/games/$(gid)/likes/$(request.auth.uid))));
+      allow update: if d().keys().hasOnly(['views', 'plays', 'likes'])
+        && d().diff(resource.data).affectedKeys().size() == 1
+        && plusOne('views') && plusOne('plays')
+        && (!('likes' in d().diff(resource.data).affectedKeys()) || likeChange(gid));
+
+      function likeChange(gid) {
+        let p = /databases/$(database)/documents/games/$(gid)/likes/$(request.auth.uid);
+        return signedIn() && (
+          (d().likes == resource.data.get('likes', 0) + 1 && !exists(p) && existsAfter(p))
+          || (d().likes == resource.data.get('likes', 0) - 1 && exists(p) && !existsAfter(p)));
+      }
+
+      // لايك المستخدم: مستند واحد لكل uid، ولازم ينكتب مع تغيير العداد بنفس الدفعة
+      match /likes/{uid} {
+        allow get: if signedIn() && request.auth.uid == uid;
+        allow create: if signedIn() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['at', 'uid'])
+          && request.resource.data.uid == uid
+          && request.resource.data.at == request.time
+          && getAfter(/databases/$(database)/documents/games/$(gid)).data.likes
+             == (exists(/databases/$(database)/documents/games/$(gid))
+                 ? get(/databases/$(database)/documents/games/$(gid)).data.get('likes', 0) : 0) + 1;
+        allow delete: if signedIn() && request.auth.uid == uid
+          && getAfter(/databases/$(database)/documents/games/$(gid)).data.likes
+             == get(/databases/$(database)/documents/games/$(gid)).data.get('likes', 0) - 1;
+      }
+    }
+
+    // المستخدم يجيب قائمة لايكاته هو بس (لإظهار القلوب المعبّاة)
+    match /{path=**}/likes/{lid} {
+      allow list: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}
