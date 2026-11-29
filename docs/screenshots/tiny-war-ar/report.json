@@ -1,0 +1,86 @@
+{
+ "tablet-land-1280x650": {
+  "errs": [],
+  "hudStart": true,
+  "hudPlay": true,
+  "hudRotated": true,
+  "hudBack": true,
+  "lose": true,
+  "win": true,
+  "dialogs": {
+   "prefab|UI/win": true,
+   "d1prefab|UI/daily": true,
+   "d1prefab|UI/tomorrow": true,
+   "prefab|UI/prompt_ak47": true,
+   "prefab|UI/prompt_recover": true,
+   "prefab|UI/prompt_tip": true
+  },
+  "missingText": []
+ },
+ "tablet-land-1024x600": {
+  "errs": [],
+  "hudStart": true,
+  "hudPlay": true,
+  "lose": true,
+  "win": true,
+  "dialogs": {
+   "prefab|UI/win": true,
+   "d1prefab|UI/daily": true,
+   "d1prefab|UI/tomorrow": true,
+   "prefab|UI/prompt_ak47": true,
+   "prefab|UI/prompt_recover": true,
+   "prefab|UI/prompt_tip": true
+  },
+  "missingText": []
+ },
+ "tablet-port-800x1280": {
+  "errs": [],
+  "hudStart": true,
+  "hudPlay": true,
+  "hudRotated": true,
+  "hudBack": true,
+  "lose": true,
+  "win": true,
+  "dialogs": {
+   "prefab|UI/win": true,
+   "d1prefab|UI/daily": true,
+   "d1prefab|UI/tomorrow": true,
+   "prefab|UI/prompt_ak47": true,
+   "prefab|UI/prompt_recover": true,
+   "prefab|UI/prompt_tip": true
+  },
+  "missingText": []
+ },
+ "phone-port-390x844": {
+  "errs": [],
+  "hudStart": true,
+  "hudPlay": true,
+  "lose": true,
+  "win": true,
+  "dialogs": {
+   "prefab|UI/win": true,
+   "d1prefab|UI/daily": true,
+   "d1prefab|UI/tomorrow": true,
+   "prefab|UI/prompt_ak47": true,
+   "prefab|UI/prompt_recover": true,
+   "prefab|UI/prompt_tip": true
+  },
+  "missingText": []
+ },
+ "phone-land-844x390": {
+  "errs": [],
+  "hudStart": true,
+  "hudPlay": true,
+  "lose": true,
+  "win": true,
+  "dialogs": {
+   "prefab|UI/win": true,
+   "d1prefab|UI/daily": true,
+   "d1prefab|UI/tomorrow": true,
+   "prefab|UI/prompt_ak47": true,
+   "prefab|UI/prompt_recover": true,
+   "prefab|UI/prompt_tip": true
+  },
+  "missingText": []
+ }
+}
