@@ -46,6 +46,7 @@ for (const [n, w, h, m] of sizes) {
   assert.ok(await inViewport(p, '.card .like'), `${n}: like button visible`);
   assert.ok(await inViewport(p, '#signin'), `${n}: header button still visible after scroll`);
   await p.waitForTimeout(400); await p.screenshot({ path: `${OUT}/games-${n}.png` });
+  assert.equal(/OpenGame|nexu|Apache|NOTICE|أصلها صيني/i.test(await p.evaluate(() => document.body.innerText + document.body.innerHTML)), false, `${n}: no attribution text`);
   assert.deepEqual(errs, [], `${n}: no page errors`);
   log('✔ landing', n, 'audio', JSON.stringify(audio));
   await ctx.close();
