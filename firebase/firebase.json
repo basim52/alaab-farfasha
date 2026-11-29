@@ -1,0 +1,13 @@
+{
+  "firestore": { "rules": "firestore.rules", "indexes": "firestore.indexes.json" },
+  "auth": {
+    "providers": {
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "ألعاب فرفشة",
+        "supportEmail": "basim5252@gmail.com",
+        "authorizedRedirectUris": ["https://alaab-farfasha-hub.firebaseapp.com/__/auth/handler"]
+      }
+    }
+  },
+  "emulators": { "auth": { "port": 9099 }, "firestore": { "port": 8080 }, "ui": { "enabled": false }, "singleProjectMode": true }
+}

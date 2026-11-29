@@ -6,10 +6,11 @@
 <title>ألعاب فرفشة</title>
 <meta name="theme-color" content="#1b1033">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Tajawal,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:Cairo,Tajawal,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow:hidden}
 .bar{position:fixed;top:0;inset-inline:0;height:calc(44px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;display:flex;align-items:center;gap:8px;background:#1b1033;border-bottom:1px solid #ffffff22;z-index:3}
 .bar a,.bar button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;background:#ffffff14;font-weight:700;font-size:15px;white-space:nowrap}
 .bar a:active,.bar button:active{background:#ffffff30}
@@ -26,6 +27,9 @@ body.full button.exit{display:block}
 .box button{all:unset;cursor:pointer;margin-top:10px;background:#ffcc33;color:#2a1650;font-weight:900;padding:8px 18px;border-radius:12px}
 .rot{position:fixed;top:calc(52px + env(safe-area-inset-top));inset-inline:10px;z-index:4;display:none;background:#ffcc33;color:#2a1650;font-weight:700;border-radius:12px;padding:8px 12px;font-size:14px;text-align:center}
 @media (orientation:portrait) and (max-width:700px){body.land .rot.show{display:block}}
+.bar button.lk{padding:0 10px;gap:5px}.lk i{font-style:normal}.lk[aria-pressed=true]{background:#ff5d8f44}
+.toast{position:fixed;z-index:6;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#2a1650;border:1px solid #ffffff44;border-radius:14px;padding:8px 14px;font-weight:700;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 20px)}
+.toast button{all:unset;cursor:pointer;background:#ffcc33;color:#2a1650;border-radius:10px;padding:4px 12px;font-weight:900}
 .err{position:fixed;inset:44px 0 0;display:flex;align-items:center;justify-content:center;font-size:18px}
 </style>
 </head>
@@ -33,6 +37,7 @@ body.full button.exit{display:block}
 <div class="bar">
   <a href="./" aria-label="رجوع للألعاب">→ الألعاب</a>
   <div class="title" id="t">…</div>
+  <button type="button" id="lk" class="lk" aria-pressed="false" aria-label="لايك" hidden><i>🤍</i><b id="lkn">0</b></button>
   <button type="button" id="h" aria-label="طريقة اللعب">❔</button>
   <button type="button" id="f" aria-label="ملء الشاشة">⛶</button>
 </div>
@@ -67,6 +72,30 @@ body.full button.exit{display:block}
   document.getElementById('x').onclick=()=>{ document.body.classList.remove('full'); if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); };
   document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement) document.body.classList.remove('full'); });
 })();
+</script>
+<script type="module">
+// عدّ الزيارة واللعب الفعلي (بعد 20 ثانية والصفحة ظاهرة) + لايك، بدون أي تغيير على اللعبة نفسها
+const id = new URLSearchParams(location.search).get('g');
+const games = await (await fetch('games.json')).json();
+if (id && games.games.some(x => x.id === id && x.ready !== false)) {
+  let F = null; try { F = (await import('./fx/stats.js')).default; } catch (e) { console.warn('[farfasha] stats off', e); }
+  if (F) {
+    const viewed = F.countView(id);
+    let shown = 0, last = Date.now();
+    const tick = setInterval(() => { const now = Date.now(); if (document.visibilityState === 'visible') shown += now - last; last = now; if (shown >= 20000) { clearInterval(tick); F.countPlay(id); } }, 1000);
+    const lk = document.getElementById('lk'), lkn = document.getElementById('lkn');
+    let liked = false, likes = null;
+    const paint = () => { lk.hidden = false; lk.setAttribute('aria-pressed', String(liked)); lk.querySelector('i').textContent = liked ? '❤️' : '🤍'; lkn.textContent = likes ?? '…'; lk.setAttribute('aria-label', liked ? 'إلغاء اللايك' : 'لايك'); };
+    viewed.then(() => F.gameCount(id)).then(c => { likes = c.likes || 0; paint(); });
+    F.onUser(async u => { liked = u ? (await F.myLikes()).has(id) : false; paint(); });
+    const toast = (html, ms = 4000) => { let t = document.querySelector('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.innerHTML = html; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, ms); return t; };
+    lk.addEventListener('click', async () => {
+      if (!F.user) { const t = toast('سجّل بقوقل عشان تعطي لايك ❤️ <button type="button">دخول</button>'); t.querySelector('button').onclick = async () => { t.hidden = true; try { await F.signIn(); } catch (e) { toast('ما زبط تسجيل الدخول'); } }; return; }
+      lk.disabled = true;
+      try { const r = await F.toggleLike(id); liked = r.liked; likes = r.likes; paint(); } catch (e) { toast('ما انحفظ اللايك، جرّب بعد شوي'); } finally { lk.disabled = false; }
+    });
+  }
+}
 </script>
 </body>
 </html>
