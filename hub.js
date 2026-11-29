@@ -56,7 +56,7 @@
   q.addEventListener('input',render);
   sortSel.addEventListener('change',render);
   renderChips(); render();
-  $('soon').innerHTML = `<b>${games.length} لعبة جاهزة بالعربي في مكان واحد.</b><br>الألعاب من مشروع OpenGame المفتوح (رخصة Apache-2.0). بعض الألعاب أصلها صيني وتعريبها آلي جزئياً، ونحسّنه أول بأول.`;
+  $('soon').innerHTML = `<b>${games.length} لعبة جاهزة بالعربي في مكان واحد.</b>`;
 
   // زر الدخول: دقة موسيقى + نزول للألعاب
   $('enter').addEventListener('click', () => { window.FarfashaSound?.play(); $('games').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
