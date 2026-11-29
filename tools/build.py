@@ -42,6 +42,9 @@ hp = f'{ROOT}/i18n/hosts.json'
 hosts = json.load(open(hp, encoding='utf8')) if os.path.exists(hp) else {'hosts': {}, 'assign': {}, 'broken': []}
 mt = json.load(open(f'{ROOT}/i18n/hosted_meta_mt.json', encoding='utf8'))
 fix = json.load(open(f'{ROOT}/i18n/hosted_meta_fix.json', encoding='utf8'))
+# ألعاب نُقلت من الاستضافة إلى المستودع نفسه بعد تطويرها (مثل القائد الصغير)
+lp = f'{ROOT}/i18n/local_overrides.json'
+local_ov = json.load(open(lp, encoding='utf8')) if os.path.exists(lp) else {}
 for ln in open(f'{ROOT}/i18n/hosted_names.txt', encoding='utf8'):
     if not ln.strip(): continue
     gid, name, c = ln.strip().split('|')
@@ -50,7 +53,9 @@ for ln in open(f'{ROOT}/i18n/hosted_names.txt', encoding='utf8'):
     e = {'id': gid, 'ar': name, 'cat': CATS[c], 'desc': m.get('desc', ''), 'controls': m.get('controls', ''),
          'orientation': meta.get('orientation', 'portrait'), 'original': meta.get('title'), 'batch': 3,
          'source': 'hosted', 'cover': f'covers/{gid}.webp', 'host': hosts['assign'].get(gid)}
-    if gid in hosts.get('broken', []) or not e['host']: e['ready'] = False
+    if gid in local_ov and os.path.isdir(f'{ROOT}/games/{gid}'):
+        e.update(local_ov[gid]); e.pop('host', None); e.pop('source', None)
+    elif gid in hosts.get('broken', []) or not e['host']: e['ready'] = False
     out.append(e)
 json.dump({'categories': cat['categories'], 'hosts': hosts['hosts'], 'total': len(out), 'games': out}, open(f'{ROOT}/games.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 print('built', len(out), 'games')

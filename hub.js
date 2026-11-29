@@ -24,7 +24,7 @@
       <img class="cover" src="${cover(g)}" alt="" loading="lazy">
       <span class="play">▶ العب</span>
       <div class="meta"><div class="name">${g.ar}</div>
-      <div class="tags"><span class="tag">${catName[g.cat]||''}</span><span class="tag">${g.orientation==='landscape'?'⟷ بالعرض':'↕ بالطول'}</span></div></div></a>`).join('');
+      <div class="tags"><span class="tag">${catName[g.cat]||''}</span><span class="tag">${g.orientation==='landscape'?'⟷ بالعرض':g.orientation==='both'?'⟲ بالعرض والطول':'↕ بالطول'}</span></div></div></a>`).join('');
     empty.hidden = list.length>0;
   }
   q.addEventListener('input',render);
