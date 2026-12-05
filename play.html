@@ -78,7 +78,7 @@ body.full button.exit{display:block}
 const id = new URLSearchParams(location.search).get('g');
 const games = await (await fetch('games.json')).json();
 if (id && games.games.some(x => x.id === id && x.ready !== false)) {
-  let F = null; try { F = (await import('./fx/stats.js')).default; } catch (e) { console.warn('[farfasha] stats off', e); }
+  let F = null; try { if (window.__ITCH__) throw new Error('itch build: stats off'); F = (await import('./fx/stats.js')).default; } catch (e) { console.warn('[farfasha] stats off', e); }
   if (F) {
     const viewed = F.countView(id);
     let shown = 0, last = Date.now();
