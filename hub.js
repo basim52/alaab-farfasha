@@ -64,6 +64,8 @@
   let toastT; function toast(html, ms=3200){ const t=$('toast'); t.innerHTML=html; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true, ms); }
   window.FarfashaToast = toast;
 
+  // نسخة itch.io (tools/build_itch.py): بدون Firebase ولا تسجيل دخول ولا لايكات
+  if (window.__ITCH__) return;
   // ربط Firebase (لو ما اشتغل، الموقع يكمل عادي)
   const F = await new Promise((ok) => { if (window.Farfasha) return ok(window.Farfasha); window.addEventListener('farfasha:ready', () => ok(window.Farfasha), {once:true}); setTimeout(()=>ok(window.Farfasha||null), 12000); });
   if (!F) { $('signin').hidden = true; $('heroSignin').hidden = true; return; }

@@ -31,6 +31,20 @@ body.full button.exit{display:block}
 .toast{position:fixed;z-index:6;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#2a1650;border:1px solid #ffffff44;border-radius:14px;padding:8px 14px;font-weight:700;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 20px)}
 .toast button{all:unset;cursor:pointer;background:#ffcc33;color:#2a1650;border-radius:10px;padding:4px 12px;font-weight:900}
 .err{position:fixed;inset:44px 0 0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.rot2{position:fixed;left:10px;top:50%;transform:translateY(-50%);width:min(210px,28vw);z-index:4;display:none;background:#ffcc33;color:#2a1650;font-weight:700;border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.5;text-align:center}
+.rot2 u{cursor:pointer;display:block;margin-top:4px;font-size:12px}
+/* جوال بالعرض (قصير): شريط مضغوط + تنبيه للألعاب المصممة بالطول */
+@media (orientation:landscape) and (max-height:520px){
+  .bar{height:34px;padding-top:0;gap:6px}
+  .bar a,.bar button{height:28px;padding:0 9px;font-size:13px;border-radius:8px}
+  .bar button.lk{padding:0 8px}
+  .title{font-size:14px}
+  iframe{top:34px;height:calc(100% - 34px)}
+  body.full iframe{top:0;height:100%}
+  .err{inset:34px 0 0}
+  .rot{top:40px}
+  body.port .rot2:not(.off){display:block}
+}
 </style>
 </head>
 <body>
@@ -43,6 +57,7 @@ body.full button.exit{display:block}
 </div>
 <button class="exit" id="x" type="button" aria-label="إظهار الشريط">✕</button>
 <div class="help" id="help"><div class="box"><h2 id="ht"></h2><p id="hd"></p><p><b>طريقة اللعب:</b> <span id="hc"></span></p><button type="button" id="hx">يلا نلعب</button></div></div>
+<div class="rot2" id="rot2">💡 هالعبة أحلى بالطول، قلّب الجوال <u id="rx2">إخفاء</u></div>
 <div class="rot" id="rot">💡 هالعبة أحلى بالعرض، قلّب الجوال <span style="text-decoration:underline" id="rx">إخفاء</span></div>
 <script>
 (async function(){
@@ -60,6 +75,8 @@ body.full button.exit{display:block}
   f.allow = 'autoplay; fullscreen; gamepad; accelerometer; gyroscope';
   f.title = g.ar; document.body.appendChild(f);
   f.addEventListener('load',()=>{ try{ f.contentWindow.focus(); }catch(e){} });
+  if(g.orientation==='portrait'){ document.body.classList.add('port'); if(sessionStorage.getItem('rotHide2')) document.getElementById('rot2').classList.add('off'); }
+  document.getElementById('rx2').onclick=()=>{sessionStorage.setItem('rotHide2','1');document.getElementById('rot2').classList.add('off')};
   if(g.orientation==='landscape'){ document.body.classList.add('land'); if(!sessionStorage.getItem('rotHide')) { document.getElementById('rot').classList.add('show'); setTimeout(()=>document.getElementById('rot').classList.remove('show'),6000);} }
   document.getElementById('rx').onclick=()=>{sessionStorage.setItem('rotHide','1');document.getElementById('rot').classList.remove('show')};
   const help=document.getElementById('help');
@@ -78,7 +95,7 @@ body.full button.exit{display:block}
 const id = new URLSearchParams(location.search).get('g');
 const games = await (await fetch('games.json')).json();
 if (id && games.games.some(x => x.id === id && x.ready !== false)) {
-  let F = null; try { F = (await import('./fx/stats.js')).default; } catch (e) { console.warn('[farfasha] stats off', e); }
+  let F = null; try { if (window.__ITCH__) throw new Error('itch build: stats off'); F = (await import('./fx/stats.js')).default; } catch (e) { console.warn('[farfasha] stats off', e); }
   if (F) {
     const viewed = F.countView(id);
     let shown = 0, last = Date.now();
