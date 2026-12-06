@@ -23,6 +23,19 @@ EXCLUDE = {
     'last-light',           # horror theme, undecided for family audience
 }
 
+# Design orientation of each game (from OpenGame templates/games/<id>/game.json). The live games.json has
+# no `orientation` for these; the itch build adds it so the hub shows the right tag and play.html can
+# suggest rotating the phone (portrait games in landscape / landscape games in portrait).
+ORIENT = {
+    'merge-bakery': 'portrait', 'sort-stack': 'portrait', 'pin-rescue': 'portrait', 'tilt-temple': 'portrait',
+    'castle-crush': 'portrait', 'gate-legion': 'portrait', 'slime-swell': 'portrait', 'drift-dash': 'portrait',
+    'sky-runner': 'portrait', 'lane-turret': 'portrait',
+    'glyph-garden': 'landscape', 'stack-the-moon': 'landscape', 'rooftop-roast': 'landscape',
+    'neon-drift': 'landscape', 'tidebreaker': 'landscape', 'comet-guard': 'landscape',
+    'starlight-bastion': 'landscape', 'periscope-depth': 'landscape', 'jingyang-ridge': 'landscape',
+    'lantern-hop': 'landscape', 'skyline-courier': 'landscape',
+}
+
 # Batch-2 source games (NOT in NOTICE's tested list; BATCHES.md flags localization / content review).
 # Included only with `--with-batch2`.
 BATCH2 = {'fruit-gym', 'slacking-evo', 'lighthouse-log', 'night-train', 'harbor-skirmish'}
@@ -67,6 +80,9 @@ def main():
                 shutil.copy2(os.path.join(cov, f), os.path.join(OUT, 'games', gid, 'cover.webp'))
 
     # games.json: only bundled games, no remote hosts
+    for g in games:
+        if g['id'] in ORIENT and not g.get('orientation'):
+            g['orientation'] = ORIENT[g['id']]
     slim = dict(data, games=games, total=len(games), hosts={})
     json.dump(slim, open(os.path.join(OUT, 'games.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 

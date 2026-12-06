@@ -10,3 +10,12 @@
 - Six covers that showed Chinese text are replaced by real screenshots of the Arabic game (`tools/itch-covers/`).
 - Apache-2.0 `LICENSE` + `NOTICE` are shipped in the zip; small credit line added to the packaged footer.
 - Only external request: Google Fonts (Cairo, Lalezar) for the hub chrome; falls back to system fonts if blocked.
+
+## Phone landscape / rotation
+- `play.html`: in landscape with height <= 520px the top bar shrinks to 34px (all buttons visible, game gets more height).
+  This is a pure responsive improvement and also applies to the live site.
+- Portrait-designed games opened in phone landscape show a dismissible «هالعبة أحلى بالطول، قلّب الجوال» card
+  (CSS-only visibility, so it appears/disappears when the phone is rotated). It only triggers when `games.json` has
+  `orientation: "portrait"`; the itch build adds the real orientation (from OpenGame game.json) via `ORIENT` in `tools/build_itch.py`,
+  the live `games.json` has none, so live is unchanged by this part.
+- The itch hub also now shows the correct «بالعرض / بالطول» tag per game.
